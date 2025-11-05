@@ -1,108 +1,78 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using EuroSkills18.Data;
 using EuroSkills18.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-namespace EuroSkills18.Controllers
-{
-    [Route("api/[controller]")]
-    [ApiController]
-    public class VersenyzoController : ControllerBase
-    {
-        private readonly EuroSkillsContext _context;
+namespace EuroSkills18.Controllers;
 
-        public VersenyzoController(EuroSkillsContext context)
-        {
-            _context = context;
-        }
+[Route("api/[controller]")]
+[ApiController]
+public class VersenyzoController : ControllerBase {
+    private readonly EuroSkillsContext _context;
 
-        // GET: api/Versenyzo
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Versenyzo>>> GetVersenyzok()
-        {
-            return await _context.Versenyzok.ToListAsync();
-        }
+    public VersenyzoController(EuroSkillsContext context) {
+        _context = context;
+    }
 
-        // GET: api/Versenyzo/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Versenyzo>> GetVersenyzo(int id)
-        {
-            var versenyzo = await _context.Versenyzok.FindAsync(id);
+    // GET: api/Versenyzo
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<Versenyzo>>> GetVersenyzok() {
+        return await _context.Versenyzok.ToListAsync();
+    }
 
-            if (versenyzo == null)
-            {
-                return NotFound();
-            }
+    // GET: api/Versenyzo/5
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Versenyzo>> GetVersenyzo(int id) {
+        var versenyzo = await _context.Versenyzok.FindAsync(id);
 
-            return versenyzo;
-        }
+        if (versenyzo == null) return NotFound();
 
-        // PUT: api/Versenyzo/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutVersenyzo(int id, Versenyzo versenyzo)
-        {
-            if (id != versenyzo.Id)
-            {
-                return BadRequest();
-            }
+        return versenyzo;
+    }
 
-            _context.Entry(versenyzo).State = EntityState.Modified;
+    // PUT: api/Versenyzo/5
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPut("{id}")]
+    public async Task<IActionResult> PutVersenyzo(int id, Versenyzo versenyzo) {
+        if (id != versenyzo.Id) return BadRequest();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!VersenyzoExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+        _context.Entry(versenyzo).State = EntityState.Modified;
 
-            return NoContent();
-        }
-
-        // POST: api/Versenyzo
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPost]
-        public async Task<ActionResult<Versenyzo>> PostVersenyzo(Versenyzo versenyzo)
-        {
-            _context.Versenyzok.Add(versenyzo);
+        try {
             await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException) {
+            if (!VersenyzoExists(id)) return NotFound();
 
-            return CreatedAtAction("GetVersenyzo", new { id = versenyzo.Id }, versenyzo);
+            throw;
         }
 
-        // DELETE: api/Versenyzo/5
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteVersenyzo(int id)
-        {
-            var versenyzo = await _context.Versenyzok.FindAsync(id);
-            if (versenyzo == null)
-            {
-                return NotFound();
-            }
+        return NoContent();
+    }
 
-            _context.Versenyzok.Remove(versenyzo);
-            await _context.SaveChangesAsync();
+    // POST: api/Versenyzo
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPost]
+    public async Task<ActionResult<Versenyzo>> PostVersenyzo(Versenyzo versenyzo) {
+        _context.Versenyzok.Add(versenyzo);
+        await _context.SaveChangesAsync();
 
-            return NoContent();
-        }
+        return CreatedAtAction("GetVersenyzo", new { id = versenyzo.Id }, versenyzo);
+    }
 
-        private bool VersenyzoExists(int id)
-        {
-            return _context.Versenyzok.Any(e => e.Id == id);
-        }
+    // DELETE: api/Versenyzo/5
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteVersenyzo(int id) {
+        var versenyzo = await _context.Versenyzok.FindAsync(id);
+        if (versenyzo == null) return NotFound();
+
+        _context.Versenyzok.Remove(versenyzo);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    private bool VersenyzoExists(int id) {
+        return _context.Versenyzok.Any(e => e.Id == id);
     }
 }

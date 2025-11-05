@@ -1,16 +1,11 @@
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace EuroSkills18.Models
-{
-    public class Szakma
-    {
-        [Key]
-        public string Id { get; set; }
+namespace EuroSkills18.Models;
 
-        [Required]
-        public string SzakmaNev { get; set; }
+public class Szakma {
+    [Key] public string Id { get; set; }
 
-        public ICollection<Versenyzo> Versenyzok { get; set; }
-    }
+    [Required] public string SzakmaNev { get; set; }
+
+    public ICollection<Versenyzo> Versenyzok { get; set; }
 }

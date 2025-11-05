@@ -1,122 +1,85 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using EuroSkills18.Data;
 using EuroSkills18.Models;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-namespace EuroSkills18.Controllers
-{
-    [Route("api/[controller]")]
-    [ApiController]
-    public class OrszagController : ControllerBase
-    {
-        private readonly EuroSkillsContext _context;
+namespace EuroSkills18.Controllers;
 
-        public OrszagController(EuroSkillsContext context)
-        {
-            _context = context;
-        }
+[Route("api/[controller]")]
+[ApiController]
+public class OrszagController : ControllerBase {
+    private readonly EuroSkillsContext _context;
 
-        // GET: api/Orszag
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<Orszag>>> GetOrszagok()
-        {
-            return await _context.Orszagok.ToListAsync();
-        }
+    public OrszagController(EuroSkillsContext context) {
+        _context = context;
+    }
 
-        // GET: api/Orszag/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<Orszag>> GetOrszag(string id)
-        {
-            var orszag = await _context.Orszagok.FindAsync(id);
+    // GET: api/Orszag
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<Orszag>>> GetOrszagok() {
+        return await _context.Orszagok.ToListAsync();
+    }
 
-            if (orszag == null)
-            {
-                return NotFound();
-            }
+    // GET: api/Orszag/5
+    [HttpGet("{id}")]
+    public async Task<ActionResult<Orszag>> GetOrszag(string id) {
+        var orszag = await _context.Orszagok.FindAsync(id);
 
-            return orszag;
-        }
+        if (orszag == null) return NotFound();
 
-        // PUT: api/Orszag/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutOrszag(string id, Orszag orszag)
-        {
-            if (id != orszag.Id)
-            {
-                return BadRequest();
-            }
+        return orszag;
+    }
 
-            _context.Entry(orszag).State = EntityState.Modified;
+    // PUT: api/Orszag/5
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPut("{id}")]
+    public async Task<IActionResult> PutOrszag(string id, Orszag orszag) {
+        if (id != orszag.Id) return BadRequest();
 
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!OrszagExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+        _context.Entry(orszag).State = EntityState.Modified;
 
-            return NoContent();
-        }
-
-        // POST: api/Orszag
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPost]
-        public async Task<ActionResult<Orszag>> PostOrszag(Orszag orszag)
-        {
-            _context.Orszagok.Add(orszag);
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateException)
-            {
-                if (OrszagExists(orszag.Id))
-                {
-                    return Conflict();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return CreatedAtAction("GetOrszag", new { id = orszag.Id }, orszag);
-        }
-
-        // DELETE: api/Orszag/5
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteOrszag(string id)
-        {
-            var orszag = await _context.Orszagok.FindAsync(id);
-            if (orszag == null)
-            {
-                return NotFound();
-            }
-
-            _context.Orszagok.Remove(orszag);
+        try {
             await _context.SaveChangesAsync();
+        }
+        catch (DbUpdateConcurrencyException) {
+            if (!OrszagExists(id)) return NotFound();
 
-            return NoContent();
+            throw;
         }
 
-        private bool OrszagExists(string id)
-        {
-            return _context.Orszagok.Any(e => e.Id == id);
+        return NoContent();
+    }
+
+    // POST: api/Orszag
+    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    [HttpPost]
+    public async Task<ActionResult<Orszag>> PostOrszag(Orszag orszag) {
+        _context.Orszagok.Add(orszag);
+        try {
+            await _context.SaveChangesAsync();
         }
+        catch (DbUpdateException) {
+            if (OrszagExists(orszag.Id)) return Conflict();
+
+            throw;
+        }
+
+        return CreatedAtAction("GetOrszag", new { id = orszag.Id }, orszag);
+    }
+
+    // DELETE: api/Orszag/5
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteOrszag(string id) {
+        var orszag = await _context.Orszagok.FindAsync(id);
+        if (orszag == null) return NotFound();
+
+        _context.Orszagok.Remove(orszag);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    private bool OrszagExists(string id) {
+        return _context.Orszagok.Any(e => e.Id == id);
     }
 }
